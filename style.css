@@ -1,0 +1,55 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111; /* Arka planı koyu yaparak kalpleri öne çıkarıyoruz */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 15 sütun ve 15 satırdan oluşan bir ızgara alanı */
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    gap: 8px;
+    width: 90vmin;
+    height: 90vmin;
+}
+
+/* Boş kalplerin genel stili */
+.heart {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    color: #333; /* İçi boşken kenar çizgisi/gölge rengi */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    transition: color 0.4s ease, transform 0.3s ease;
+}
+
+/* Kalp sembolünü oluşturmak için SVG kullanımı (CSS ile içini boyayabilmek için) */
+.heart svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #444;
+    stroke-width: 2;
+    transition: fill 0.5s ease, stroke 0.5s ease;
+}
+
+/* Aktif (kırmızı) olan kalplerin stili */
+.heart.active svg {
+    fill: #ff2a5f;
+    stroke: #ff2a5f;
+    filter: drop-shadow(0 0 8px #ff2a5f); /* Hafif bir parlama efekti */
+    transform: scale(1.1);
+}
